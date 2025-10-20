@@ -50,19 +50,19 @@ public:
         _sync->registerCallback(boost::bind(&SynPosSub::syncCallback, this, _1, _2,_3));
 
         // measurement noise covariance
-        arma::vec posRVec = {0.1, 0.1, 0.1};
-        arma::vec velRVec = {0.1, 0.1, 0.1};
+        arma::vec posRVec = {0.01, 0.01, 0.01};
+        arma::vec velRVec = {0.01, 0.01, 0.01};
         _yPosR = diagmat(posRVec);
         _yVelR = diagmat(velRVec);
 
         ROS_INFO("Synchronized subscriber initialized");
     }
-    double generateGaussianNoise(double mean = 0.0, double stddev = 1.0) {
+    double generateGaussianNoise(double mean = 0.0, double dev = 1.0) {
         // 生成标准正态分布 N(0,1)
         double noise = arma::randn();
 
         // 调整均值和标准差
-        noise = mean + stddev * noise;
+        noise = mean + std::sqrt(dev) * noise;
 
         return noise;
     }

@@ -58,7 +58,7 @@ KF::KF(const ros::NodeHandle & nh):
         arma::mat I6(6,6, arma::fill::eye);
 
         // porcess noise covariance
-        arma::vec Qvec = {0.1, 0.1, 0.1, 0.05, 0.05, 0.05};
+        arma::vec Qvec = {0.01, 0.01, 0.01, 0.01, 0.01, 0.01};
         _Q = diagmat(Qvec);
 
         // measurement noise covariance

@@ -16,6 +16,14 @@ find_package(catkin REQUIRED COMPONENTS
   message_generation
   message_filters
 )
+
+find_package(Armadillo)
+
+message("***************************************")
+message(STATUS "Armadillo version: ${Armadillo_VERSION}")
+message(STATUS "Include directories: ${ARMADILLO_INCLUDE_DIRS}")
+message(STATUS "Libraries: ${ARMADILLO_LIBRARIES}")
+
 # find_package(BLAS REQUIRED)
 # find_package(LAPACK REQUIRED)
 ## System dependencies are found with CMake's conventions
@@ -114,7 +122,7 @@ generate_messages(
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES kalman_filter
- CATKIN_DEPENDS geometry_msgs offboard_control roscpp rospy std_msgs message_runtime
+#  CATKIN_DEPENDS geometry_msgs offboard_control roscpp rospy std_msgs message_runtime
 )
 
 ###########
@@ -165,8 +173,8 @@ add_library(KF
 )
 target_link_libraries(KF
   ${catkin_LIBRARIES}
-  armadillo
-  # ${ARMADILLO_LIBRARIES}
+  # armadillo
+  ${ARMADILLO_LIBRARIES}
   # ${BLAS_LIBRARIES}
   # ${LAPACK_LIBRARIES}
 )
