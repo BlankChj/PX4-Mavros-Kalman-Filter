@@ -4,7 +4,7 @@ set(CMAKE_DEPENDS_LANGUAGES
   )
 # The set of files for implicit dependencies of each language:
 set(CMAKE_DEPENDS_CHECK_CXX
-  "/home/xtdrone/drone_ws/src/offboard_control/src/offboard.cpp" "/home/xtdrone/drone_ws/build/offboard_control/CMakeFiles/offboard_control.dir/src/offboard.cpp.o"
+  "/home/chj/drone_ws/src/offboard_control/src/offboard.cpp" "/home/chj/drone_ws/build/offboard_control/CMakeFiles/offboard_control.dir/src/offboard.cpp.o"
   )
 set(CMAKE_CXX_COMPILER_ID "GNU")
 
@@ -17,7 +17,7 @@ set(CMAKE_TARGET_DEFINITIONS_CXX
 
 # The include file search paths:
 set(CMAKE_CXX_TARGET_INCLUDE_PATH
-  "/home/xtdrone/drone_ws/devel/include"
+  "/home/chj/drone_ws/devel/include"
   "/opt/ros/noetic/include"
   "/opt/ros/noetic/share/xmlrpcpp/cmake/../../../include/xmlrpcpp"
   )

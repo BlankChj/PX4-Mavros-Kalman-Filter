@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/include/kalman_filter/Vector3Stamped.h"
+  "/home/chj/drone_ws/devel/include/kalman_filter/Vector3Stamped.h"
   "CMakeFiles/kalman_filter_generate_messages_cpp"
 )
 

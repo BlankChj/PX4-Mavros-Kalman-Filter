@@ -7,7 +7,5 @@
 # new environment variables
 
 # modified environment variables
-export CMAKE_PREFIX_PATH="/home/xtdrone/drone_ws/devel:$CMAKE_PREFIX_PATH"
-export PWD='/home/xtdrone/drone_ws/build'
-export ROSLISP_PACKAGE_DIRECTORIES='/home/xtdrone/drone_ws/devel/share/common-lisp'
-export ROS_PACKAGE_PATH="/home/xtdrone/drone_ws/src:$ROS_PACKAGE_PATH"
+export PWD='/home/chj/drone_ws/build'
+export ROS_PACKAGE_PATH='/home/chj/ros_manager/src:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_dev:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_msgs:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_ros:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_plugins:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_ros_control:/home/chj/catkin_ws/src/gazebo_ros_pkgs/gazebo_ros_pkgs:/opt/ros/noetic/share:/home/chj/drone_ws/src'

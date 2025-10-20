@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/lib/python3/dist-packages/kalman_filter/msg/_Vector3Stamped.py"
-  "/home/xtdrone/drone_ws/devel/lib/python3/dist-packages/kalman_filter/msg/__init__.py"
+  "/home/chj/drone_ws/devel/lib/python3/dist-packages/kalman_filter/msg/_Vector3Stamped.py"
+  "/home/chj/drone_ws/devel/lib/python3/dist-packages/kalman_filter/msg/__init__.py"
   "CMakeFiles/kalman_filter_generate_messages_py"
 )
 

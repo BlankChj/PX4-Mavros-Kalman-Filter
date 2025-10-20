@@ -47,6 +47,7 @@ KF::KF(const ros::NodeHandle & nh):
     _mixMsgSub(_nh.subscribe("/leader/information", 10, &KF::mixMsgCallback, this)),
     _filterPosPub(_nh.advertise<kalman_filter::Vector3Stamped>("/leader/filter_pos", 10)),
     _filterVelPub(_nh.advertise<kalman_filter::Vector3Stamped>("/leader/filter_vel", 10))
+    // _filterErrorPub(_nh.advertise<kalman_filter::Vector3Stamped>("/leader/est_error", 10))
     {
         _timeLast = 0;
         _timeNow = 0;
@@ -57,7 +58,7 @@ KF::KF(const ros::NodeHandle & nh):
         arma::mat I6(6,6, arma::fill::eye);
 
         // porcess noise covariance
-        arma::vec Qvec = {0.4, 0.4, 0.4, 0.4, 0.4, 0.4};
+        arma::vec Qvec = {0.1, 0.1, 0.1, 0.05, 0.05, 0.05};
         _Q = diagmat(Qvec);
 
         // measurement noise covariance
@@ -65,6 +66,7 @@ KF::KF(const ros::NodeHandle & nh):
         arma::vec velRVec = {0.1, 0.1, 0.1};
         _yPosR = diagmat(posRVec);
         _yVelR = diagmat(velRVec);
+        _yOutR = diagmat(join_cols(posRVec,velRVec));
 
         _P.eye(6,6);
         _preP.eye(6,6);
@@ -95,6 +97,8 @@ void KF::mixMsgCallback(const offboard_control::PosVelAcc::ConstPtr& msg){
     // pos and vel of System output is used to update the state. C 6x6, y 6x1
     // Assume Acc is not disrupt
     // Using small angle assumption, so Acc dont need to be converted by quaternion
+    static int callback_num = 0;
+
     _timeNow = msg->timestamp;
     _timeGap = _timeNow - _timeLast;
     _timeLast = _timeNow;
@@ -119,33 +123,51 @@ void KF::mixMsgCallback(const offboard_control::PosVelAcc::ConstPtr& msg){
     _A.eye(6,6);
     arma::mat I3(3,3, arma::fill::eye);
     _A.submat(0,3,2,5) = _timeGap * I3;
-
-    _B.eye(6,3);
+    // std::cout << "matrix A is :" << std::endl << _A << std::endl;
+    _B.zeros(6,3);
     _B.submat(3,0,5,2) = _timeGap * I3;
+    // std::cout << "matrix B is :" << std::endl << _B << std::endl;
+    // std::cout << "matrix C is :" << std::endl << _C << std::endl;
+
+    callback_num++;
+    // std::cout << "call_back_num:" << callback_num << std::endl;
 }
 void KF::predict(){
     _preState = _A * _estState + _B * _yAcc;
     _preP = _A * _P * _A.t() + _Q;
+    // std::cout << "matrix P is :" << std::endl << _P << std::endl;
+    // std::cout << "matrix preP is :" << std::endl << _preP << std::endl;
+
 }
 
 void KF::update(){
     arma::mat I6(6,6, arma::fill::eye);
 
     _z = _yOut - _C * _preState;
+    
+    // std::cout << "innovation z is :" << std::endl << _z << std::endl;
     _K = _preP * _C.t() * (_C * _preP * _C.t() + _yOutR).i();
+    // std::cout << "C * _preP * _C.t() + _yOutR is :" << std::endl << _C * _preP * _C.t() + _yOutR << std::endl;
+    // std::cout << "C * _preP * _C.t() + _yOutR inv is :" << std::endl << (_C * _preP * _C.t() + _yOutR).i() << std::endl;
+
+    // std::cout << "matrix K is :" << std::endl << _K << std::endl;
     _estState = _preState + _K * _z;
     _P = (I6 - _K * _C) * _preP;
 }
 
 void KF::run(){
+    static int run_num =0;
     predict();
     update();
 
     // ROS_INFO("Kalman Filter run");
     kalman_filter::Vector3Stamped posMsg;
     kalman_filter::Vector3Stamped velMsg;
+    // kalman_filter::Vector3Stamped errorMsg;
+
     posMsg.time = _timeNow;
     velMsg.time = _timeNow;
+    // errorMsg.time = _timeNow;
 
     posMsg.x = _estState(0);
     posMsg.y = _estState(1);
@@ -154,6 +176,13 @@ void KF::run(){
     velMsg.y = _estState(4);
     velMsg.z = _estState(5);
 
+    
+
     _filterPosPub.publish(posMsg);
     _filterVelPub.publish(velMsg);
+
+    run_num++;
+    // std::cout << "run_num:" << run_num << std::endl;
+
+
 }

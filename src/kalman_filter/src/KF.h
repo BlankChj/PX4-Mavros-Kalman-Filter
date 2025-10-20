@@ -10,6 +10,7 @@ class KF {
         ros::Subscriber _mixMsgSub;
         ros::Publisher _filterPosPub;
         ros::Publisher _filterVelPub;
+        // ros::Publisher _filterErrorPub;
 
 
         double _timeNow;

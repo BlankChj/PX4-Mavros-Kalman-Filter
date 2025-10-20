@@ -67,14 +67,14 @@ set(kalman_filter_CONFIG_INCLUDED TRUE)
 
 # set variables for source/devel/install prefixes
 if("FALSE" STREQUAL "TRUE")
-  set(kalman_filter_SOURCE_PREFIX /home/xtdrone/drone_ws/src/kalman_filter)
-  set(kalman_filter_DEVEL_PREFIX /home/xtdrone/drone_ws/devel)
+  set(kalman_filter_SOURCE_PREFIX /home/chj/drone_ws/src/kalman_filter)
+  set(kalman_filter_DEVEL_PREFIX /home/chj/drone_ws/devel)
   set(kalman_filter_INSTALL_PREFIX "")
   set(kalman_filter_PREFIX ${kalman_filter_DEVEL_PREFIX})
 else()
   set(kalman_filter_SOURCE_PREFIX "")
   set(kalman_filter_DEVEL_PREFIX "")
-  set(kalman_filter_INSTALL_PREFIX /home/xtdrone/drone_ws/install)
+  set(kalman_filter_INSTALL_PREFIX /home/chj/drone_ws/install)
   set(kalman_filter_PREFIX ${kalman_filter_INSTALL_PREFIX})
 endif()
 
@@ -154,7 +154,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/xtdrone/drone_ws/install/lib;/opt/ros/noetic/lib)
+    foreach(path /home/chj/drone_ws/install/lib;/home/chj/ros_manager/devel/lib;/home/chj/catkin_ws/devel/lib;/opt/ros/noetic/lib;/home/chj/drone_ws/devel/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)

@@ -7,8 +7,13 @@ int main(int argc, char** argv){
 
     KF kf(nh);
 
+    ros::Rate loop_rate(10);
+
     while (ros::ok()){
         ros::spinOnce();
         kf.run();
+        loop_rate.sleep();
+
+        // std::cin.get();
     }
 }

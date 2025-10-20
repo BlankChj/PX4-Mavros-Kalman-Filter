@@ -1,8 +1,8 @@
-# Install script for directory: /home/xtdrone/drone_ws/src
+# Install script for directory: /home/chj/drone_ws/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/xtdrone/drone_ws/install")
+  set(CMAKE_INSTALL_PREFIX "/home/chj/drone_ws/install")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -49,90 +49,91 @@ endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/_setup_util.py")
+   "/home/chj/drone_ws/install/_setup_util.py")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE PROGRAM FILES "/home/xtdrone/drone_ws/build/catkin_generated/installspace/_setup_util.py")
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE PROGRAM FILES "/home/chj/drone_ws/build/catkin_generated/installspace/_setup_util.py")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/env.sh")
+   "/home/chj/drone_ws/install/env.sh")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE PROGRAM FILES "/home/xtdrone/drone_ws/build/catkin_generated/installspace/env.sh")
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE PROGRAM FILES "/home/chj/drone_ws/build/catkin_generated/installspace/env.sh")
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/setup.bash;/home/xtdrone/drone_ws/install/local_setup.bash")
+   "/home/chj/drone_ws/install/setup.bash;/home/chj/drone_ws/install/local_setup.bash")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE FILE FILES
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/setup.bash"
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/local_setup.bash"
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE FILE FILES
+    "/home/chj/drone_ws/build/catkin_generated/installspace/setup.bash"
+    "/home/chj/drone_ws/build/catkin_generated/installspace/local_setup.bash"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/setup.sh;/home/xtdrone/drone_ws/install/local_setup.sh")
+   "/home/chj/drone_ws/install/setup.sh;/home/chj/drone_ws/install/local_setup.sh")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE FILE FILES
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/setup.sh"
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/local_setup.sh"
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE FILE FILES
+    "/home/chj/drone_ws/build/catkin_generated/installspace/setup.sh"
+    "/home/chj/drone_ws/build/catkin_generated/installspace/local_setup.sh"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/setup.zsh;/home/xtdrone/drone_ws/install/local_setup.zsh")
+   "/home/chj/drone_ws/install/setup.zsh;/home/chj/drone_ws/install/local_setup.zsh")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE FILE FILES
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/setup.zsh"
-    "/home/xtdrone/drone_ws/build/catkin_generated/installspace/local_setup.zsh"
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE FILE FILES
+    "/home/chj/drone_ws/build/catkin_generated/installspace/setup.zsh"
+    "/home/chj/drone_ws/build/catkin_generated/installspace/local_setup.zsh"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "/home/xtdrone/drone_ws/install/.rosinstall")
+   "/home/chj/drone_ws/install/.rosinstall")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-file(INSTALL DESTINATION "/home/xtdrone/drone_ws/install" TYPE FILE FILES "/home/xtdrone/drone_ws/build/catkin_generated/installspace/.rosinstall")
+file(INSTALL DESTINATION "/home/chj/drone_ws/install" TYPE FILE FILES "/home/chj/drone_ws/build/catkin_generated/installspace/.rosinstall")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/xtdrone/drone_ws/build/gtest/cmake_install.cmake")
-  include("/home/xtdrone/drone_ws/build/offboard_control/cmake_install.cmake")
-  include("/home/xtdrone/drone_ws/build/kalman_filter/cmake_install.cmake")
+  include("/home/chj/drone_ws/build/gtest/cmake_install.cmake")
+  include("/home/chj/drone_ws/build/offboard_control/cmake_install.cmake")
+  include("/home/chj/drone_ws/build/kalman_filter/cmake_install.cmake")
+  include("/home/chj/drone_ws/build/data_process/cmake_install.cmake")
 
 endif()
 
@@ -144,5 +145,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/xtdrone/drone_ws/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/chj/drone_ws/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

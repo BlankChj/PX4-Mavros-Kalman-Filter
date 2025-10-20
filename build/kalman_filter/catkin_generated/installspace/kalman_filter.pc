@@ -1,4 +1,4 @@
-prefix=/home/xtdrone/drone_ws/install
+prefix=/home/chj/drone_ws/install
 
 Name: kalman_filter
 Description: Description of kalman_filter

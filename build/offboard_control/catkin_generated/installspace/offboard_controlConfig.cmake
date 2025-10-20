@@ -67,14 +67,14 @@ set(offboard_control_CONFIG_INCLUDED TRUE)
 
 # set variables for source/devel/install prefixes
 if("FALSE" STREQUAL "TRUE")
-  set(offboard_control_SOURCE_PREFIX /home/xtdrone/drone_ws/src/offboard_control)
-  set(offboard_control_DEVEL_PREFIX /home/xtdrone/drone_ws/devel)
+  set(offboard_control_SOURCE_PREFIX /home/chj/drone_ws/src/offboard_control)
+  set(offboard_control_DEVEL_PREFIX /home/chj/drone_ws/devel)
   set(offboard_control_INSTALL_PREFIX "")
   set(offboard_control_PREFIX ${offboard_control_DEVEL_PREFIX})
 else()
   set(offboard_control_SOURCE_PREFIX "")
   set(offboard_control_DEVEL_PREFIX "")
-  set(offboard_control_INSTALL_PREFIX /home/xtdrone/drone_ws/install)
+  set(offboard_control_INSTALL_PREFIX /home/chj/drone_ws/install)
   set(offboard_control_PREFIX ${offboard_control_INSTALL_PREFIX})
 endif()
 
@@ -154,7 +154,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/xtdrone/drone_ws/install/lib;/opt/ros/noetic/lib)
+    foreach(path /home/chj/drone_ws/install/lib;/home/chj/ros_manager/devel/lib;/home/chj/catkin_ws/devel/lib;/opt/ros/noetic/lib;/home/chj/drone_ws/devel/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)

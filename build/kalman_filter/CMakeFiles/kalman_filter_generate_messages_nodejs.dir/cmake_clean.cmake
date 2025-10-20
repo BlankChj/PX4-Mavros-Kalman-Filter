@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/share/gennodejs/ros/kalman_filter/msg/Vector3Stamped.js"
+  "/home/chj/drone_ws/devel/share/gennodejs/ros/kalman_filter/msg/Vector3Stamped.js"
   "CMakeFiles/kalman_filter_generate_messages_nodejs"
 )
 

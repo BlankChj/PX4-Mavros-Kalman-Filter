@@ -1,4 +1,4 @@
-prefix=/home/xtdrone/drone_ws/install
+prefix=/home/chj/drone_ws/install
 
 Name: offboard_control
 Description: Description of offboard_control

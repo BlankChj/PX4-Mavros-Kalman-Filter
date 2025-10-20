@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/share/roseus/ros/offboard_control/manifest.l"
-  "/home/xtdrone/drone_ws/devel/share/roseus/ros/offboard_control/msg/PosVelAcc.l"
+  "/home/chj/drone_ws/devel/share/roseus/ros/offboard_control/manifest.l"
+  "/home/chj/drone_ws/devel/share/roseus/ros/offboard_control/msg/PosVelAcc.l"
   "CMakeFiles/offboard_control_generate_messages_eus"
 )
 

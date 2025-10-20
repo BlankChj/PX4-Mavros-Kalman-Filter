@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/lib/libKF.pdb"
-  "/home/xtdrone/drone_ws/devel/lib/libKF.so"
+  "/home/chj/drone_ws/devel/lib/libKF.pdb"
+  "/home/chj/drone_ws/devel/lib/libKF.so"
   "CMakeFiles/KF.dir/src/KF.cpp.o"
 )
 

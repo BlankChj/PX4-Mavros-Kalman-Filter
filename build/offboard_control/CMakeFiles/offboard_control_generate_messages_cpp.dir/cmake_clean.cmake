@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/include/offboard_control/PosVelAcc.h"
+  "/home/chj/drone_ws/devel/include/offboard_control/PosVelAcc.h"
   "CMakeFiles/offboard_control_generate_messages_cpp"
 )
 

@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/share/roseus/ros/kalman_filter/manifest.l"
-  "/home/xtdrone/drone_ws/devel/share/roseus/ros/kalman_filter/msg/Vector3Stamped.l"
+  "/home/chj/drone_ws/devel/share/roseus/ros/kalman_filter/manifest.l"
+  "/home/chj/drone_ws/devel/share/roseus/ros/kalman_filter/msg/Vector3Stamped.l"
   "CMakeFiles/kalman_filter_generate_messages_eus"
 )
 

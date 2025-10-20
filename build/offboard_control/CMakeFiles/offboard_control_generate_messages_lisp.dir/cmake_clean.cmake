@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/share/common-lisp/ros/offboard_control/msg/PosVelAcc.lisp"
+  "/home/chj/drone_ws/devel/share/common-lisp/ros/offboard_control/msg/PosVelAcc.lisp"
   "CMakeFiles/offboard_control_generate_messages_lisp"
 )
 

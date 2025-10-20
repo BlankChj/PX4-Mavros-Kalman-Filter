@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/xtdrone/drone_ws/src
+CMAKE_SOURCE_DIR = /home/chj/drone_ws/src
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/xtdrone/drone_ws/build
+CMAKE_BINARY_DIR = /home/chj/drone_ws/build
 
 # Utility rule file for geometry_msgs_generate_messages_lisp.
 
@@ -63,10 +63,10 @@ offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/build: geom
 .PHONY : offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/build
 
 offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/clean:
-	cd /home/xtdrone/drone_ws/build/offboard_control && $(CMAKE_COMMAND) -P CMakeFiles/geometry_msgs_generate_messages_lisp.dir/cmake_clean.cmake
+	cd /home/chj/drone_ws/build/offboard_control && $(CMAKE_COMMAND) -P CMakeFiles/geometry_msgs_generate_messages_lisp.dir/cmake_clean.cmake
 .PHONY : offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/clean
 
 offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/depend:
-	cd /home/xtdrone/drone_ws/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/xtdrone/drone_ws/src /home/xtdrone/drone_ws/src/offboard_control /home/xtdrone/drone_ws/build /home/xtdrone/drone_ws/build/offboard_control /home/xtdrone/drone_ws/build/offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/chj/drone_ws/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/chj/drone_ws/src /home/chj/drone_ws/src/offboard_control /home/chj/drone_ws/build /home/chj/drone_ws/build/offboard_control /home/chj/drone_ws/build/offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : offboard_control/CMakeFiles/geometry_msgs_generate_messages_lisp.dir/depend
 

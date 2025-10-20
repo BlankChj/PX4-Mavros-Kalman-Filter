@@ -4,5 +4,5 @@ PROJECT_PKG_CONFIG_INCLUDE_DIRS = "${prefix}/include".split(';') if "${prefix}/i
 PROJECT_CATKIN_DEPENDS = "roscpp;rospy;std_msgs;geometry_msgs;message_runtime;message_filters".replace(';', ' ')
 PKG_CONFIG_LIBRARIES_WITH_PREFIX = "".split(';') if "" != "" else []
 PROJECT_NAME = "offboard_control"
-PROJECT_SPACE_DIR = "/home/xtdrone/drone_ws/install"
+PROJECT_SPACE_DIR = "/home/chj/drone_ws/install"
 PROJECT_VERSION = "0.0.0"

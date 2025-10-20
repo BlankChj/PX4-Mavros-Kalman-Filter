@@ -43,10 +43,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/xtdrone/drone_ws/src
+CMAKE_SOURCE_DIR = /home/chj/drone_ws/src
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/xtdrone/drone_ws/build
+CMAKE_BINARY_DIR = /home/chj/drone_ws/build
 
 # Utility rule file for _offboard_control_generate_messages_check_deps_PosVelAcc.
 
@@ -54,7 +54,7 @@ CMAKE_BINARY_DIR = /home/xtdrone/drone_ws/build
 include offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/progress.make
 
 offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc:
-	cd /home/xtdrone/drone_ws/build/offboard_control && ../catkin_generated/env_cached.sh /usr/bin/python3 /opt/ros/noetic/share/genmsg/cmake/../../../lib/genmsg/genmsg_check_deps.py offboard_control /home/xtdrone/drone_ws/src/offboard_control/msg/PosVelAcc.msg 
+	cd /home/chj/drone_ws/build/offboard_control && ../catkin_generated/env_cached.sh /usr/bin/python3 /opt/ros/noetic/share/genmsg/cmake/../../../lib/genmsg/genmsg_check_deps.py offboard_control /home/chj/drone_ws/src/offboard_control/msg/PosVelAcc.msg 
 
 _offboard_control_generate_messages_check_deps_PosVelAcc: offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc
 _offboard_control_generate_messages_check_deps_PosVelAcc: offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/build.make
@@ -67,10 +67,10 @@ offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVe
 .PHONY : offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/build
 
 offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/clean:
-	cd /home/xtdrone/drone_ws/build/offboard_control && $(CMAKE_COMMAND) -P CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/cmake_clean.cmake
+	cd /home/chj/drone_ws/build/offboard_control && $(CMAKE_COMMAND) -P CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/cmake_clean.cmake
 .PHONY : offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/clean
 
 offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/depend:
-	cd /home/xtdrone/drone_ws/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/xtdrone/drone_ws/src /home/xtdrone/drone_ws/src/offboard_control /home/xtdrone/drone_ws/build /home/xtdrone/drone_ws/build/offboard_control /home/xtdrone/drone_ws/build/offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/chj/drone_ws/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/chj/drone_ws/src /home/chj/drone_ws/src/offboard_control /home/chj/drone_ws/build /home/chj/drone_ws/build/offboard_control /home/chj/drone_ws/build/offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : offboard_control/CMakeFiles/_offboard_control_generate_messages_check_deps_PosVelAcc.dir/depend
 

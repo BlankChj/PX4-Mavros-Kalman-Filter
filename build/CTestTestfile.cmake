@@ -1,9 +1,10 @@
 # CMake generated Testfile for 
-# Source directory: /home/xtdrone/drone_ws/src
-# Build directory: /home/xtdrone/drone_ws/build
+# Source directory: /home/chj/drone_ws/src
+# Build directory: /home/chj/drone_ws/build
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
 subdirs("gtest")
 subdirs("offboard_control")
 subdirs("kalman_filter")
+subdirs("data_process")

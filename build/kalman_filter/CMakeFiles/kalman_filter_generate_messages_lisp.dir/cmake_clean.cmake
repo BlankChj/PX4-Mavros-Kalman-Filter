@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "/home/xtdrone/drone_ws/devel/share/common-lisp/ros/kalman_filter/msg/Vector3Stamped.lisp"
+  "/home/chj/drone_ws/devel/share/common-lisp/ros/kalman_filter/msg/Vector3Stamped.lisp"
   "CMakeFiles/kalman_filter_generate_messages_lisp"
 )
 

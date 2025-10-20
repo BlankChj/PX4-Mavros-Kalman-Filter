@@ -1,2 +1,2 @@
-kalman_filter:offboard_control
--DCATKIN_DEVEL_PREFIX=/home/xtdrone/drone_ws/devel -DCMAKE_INSTALL_PREFIX=/home/xtdrone/drone_ws/install -G Unix Makefiles
+data_process:kalman_filter:offboard_control
+-DCATKIN_DEVEL_PREFIX=/home/chj/drone_ws/devel -DCMAKE_INSTALL_PREFIX=/home/chj/drone_ws/install -G Unix Makefiles
