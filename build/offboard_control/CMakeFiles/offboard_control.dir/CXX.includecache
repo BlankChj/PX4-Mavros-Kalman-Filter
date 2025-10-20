@@ -6,6 +6,22 @@
 
 #IncludeRegexTransform: 
 
+/home/xtdrone/drone_ws/devel/include/offboard_control/PosVelAcc.h
+string
+-
+vector
+-
+memory
+-
+ros/types.h
+-
+ros/serialization.h
+-
+ros/builtin_message_traits.h
+-
+ros/message_operations.h
+-
+
 /home/xtdrone/drone_ws/src/offboard_control/src/SynPosSub.h
 ros/ros.h
 -

@@ -34,6 +34,7 @@ private:
     arma::mat _yPosR;
     arma::mat _yVelR;
 
+    double _gConst = 9.8;
 public:
     SynPosSub(ros::NodeHandle nh) : 
         _nh(nh),
@@ -49,8 +50,8 @@ public:
         _sync->registerCallback(boost::bind(&SynPosSub::syncCallback, this, _1, _2,_3));
 
         // measurement noise covariance
-        arma::vec posRVec = {0.01, 0.01, 0.01};
-        arma::vec velRVec = {0.01, 0.01, 0.01};
+        arma::vec posRVec = {0.1, 0.1, 0.1};
+        arma::vec velRVec = {0.1, 0.1, 0.1};
         _yPosR = diagmat(posRVec);
         _yVelR = diagmat(velRVec);
 
@@ -92,7 +93,7 @@ public:
 
         mixMsg.x_acc = imu.linear_acceleration.x;
         mixMsg.y_acc = imu.linear_acceleration.y;
-        mixMsg.z_acc = imu.linear_acceleration.z;
+        mixMsg.z_acc = imu.linear_acceleration.z -_gConst;
 
         _mixMsgPub.publish(mixMsg);
     }

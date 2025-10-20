@@ -1,5 +1,19 @@
 #include "KF.h"
 
+arma::mat q2R(double w, double x, double y, double z) {
+    arma::mat R(3,3);
+    R(0,0) = 1 - 2*y*y - 2*z*z;
+    R(0,1) = 2*x*y - 2*z*w;
+    R(0,2) = 2*x*z + 2*y*w;
+    R(1,0) = 2*x*y + 2*z*w;
+    R(1,1) = 1 - 2*x*x - 2*z*z;
+    R(1,2) = 2*y*z - 2*x*w;
+    R(2,0) = 2*x*z - 2*y*w;
+    R(2,1) = 2*y*z + 2*x*w;
+    R(2,2) = 1 - 2*x*x - 2*y*y;
+    return R;
+}
+
 KF::KF(const ros::NodeHandle & nh):
     _nh(nh),
 
@@ -31,8 +45,8 @@ KF::KF(const ros::NodeHandle & nh):
     _P(6,6),
 
     _mixMsgSub(_nh.subscribe("/leader/information", 10, &KF::mixMsgCallback, this)),
-    _filterPosPub(_nh.advertise<offboard_control::PosVelAcc>("/follower/filter_pos", 10)),
-    _filterVelPub(_nh.advertise<offboard_control::PosVelAcc>("/follower/filter_vel", 10))
+    _filterPosPub(_nh.advertise<kalman_filter::Vector3Stamped>("/leader/filter_pos", 10)),
+    _filterVelPub(_nh.advertise<kalman_filter::Vector3Stamped>("/leader/filter_vel", 10))
     {
         _timeLast = 0;
         _timeNow = 0;
@@ -43,17 +57,17 @@ KF::KF(const ros::NodeHandle & nh):
         arma::mat I6(6,6, arma::fill::eye);
 
         // porcess noise covariance
-        arma::vec Qvec = {0.01, 0.01, 0.01, 0.01, 0.01, 0.01};
+        arma::vec Qvec = {0.4, 0.4, 0.4, 0.4, 0.4, 0.4};
         _Q = diagmat(Qvec);
 
         // measurement noise covariance
-        arma::vec posRVec = {0.01, 0.01, 0.01};
-        arma::vec velRVec = {0.01, 0.01, 0.01};
+        arma::vec posRVec = {0.1, 0.1, 0.1};
+        arma::vec velRVec = {0.1, 0.1, 0.1};
         _yPosR = diagmat(posRVec);
         _yVelR = diagmat(velRVec);
 
-        _P.zeros(6,6);
-        _preP.zeros(6,6);
+        _P.eye(6,6);
+        _preP.eye(6,6);
 
         _C.eye(6,6);
 
@@ -93,15 +107,24 @@ void KF::mixMsgCallback(const offboard_control::PosVelAcc::ConstPtr& msg){
     _yVel(1) = msg->y_vel;
     _yVel(2) = msg->z_vel;
 
+    arma::mat R = q2R(msg->w_ori, msg->x_ori, msg->y_ori, msg->z_ori);
+    _yAcc(0) = msg->x_acc;
+    _yAcc(1) = msg->y_acc;
+    _yAcc(2) = msg->z_acc;
+    _yAcc = R * _yAcc;
+    
     _yOut = join_cols(_yPos, _yVel);
     // _yOut += generateGaussianNoise6x1(_yOutR, _yOut);
 
     _A.eye(6,6);
     arma::mat I3(3,3, arma::fill::eye);
     _A.submat(0,3,2,5) = _timeGap * I3;
+
+    _B.eye(6,3);
+    _B.submat(3,0,5,2) = _timeGap * I3;
 }
 void KF::predict(){
-    _preState = _A * _estState;
+    _preState = _A * _estState + _B * _yAcc;
     _preP = _A * _P * _A.t() + _Q;
 }
 
@@ -118,6 +141,7 @@ void KF::run(){
     predict();
     update();
 
+    // ROS_INFO("Kalman Filter run");
     kalman_filter::Vector3Stamped posMsg;
     kalman_filter::Vector3Stamped velMsg;
     posMsg.time = _timeNow;

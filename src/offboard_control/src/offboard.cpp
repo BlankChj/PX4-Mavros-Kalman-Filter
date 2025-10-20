@@ -74,6 +74,10 @@ int main(int argc, char **argv)
             }
         }
 
+        double t = ros::Time::now().toSec();
+        pose.pose.position.x = sin(t);
+        pose.pose.position.y = cos(t);
+        pose.pose.position.z = 2;
         local_pos_pub.publish(pose);
 
         ros::spinOnce();
