@@ -132,6 +132,7 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
   include("/home/chj/drone_ws/build/gtest/cmake_install.cmake")
   include("/home/chj/drone_ws/build/offboard_control/cmake_install.cmake")
+  include("/home/chj/drone_ws/build/attack/cmake_install.cmake")
   include("/home/chj/drone_ws/build/kalman_filter/cmake_install.cmake")
   include("/home/chj/drone_ws/build/data_process/cmake_install.cmake")
 

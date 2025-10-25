@@ -714,6 +714,32 @@ offboard_control_generate_messages_nodejs/fast:
 .PHONY : offboard_control_generate_messages_nodejs/fast
 
 #=============================================================================
+# Target rules for targets named attack
+
+# Build rule for target.
+attack: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 attack
+.PHONY : attack
+
+# fast build rule for target.
+attack/fast:
+	$(MAKE) -f attack/CMakeFiles/attack.dir/build.make attack/CMakeFiles/attack.dir/build
+.PHONY : attack/fast
+
+#=============================================================================
+# Target rules for targets named Attack
+
+# Build rule for target.
+Attack: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 Attack
+.PHONY : Attack
+
+# fast build rule for target.
+Attack/fast:
+	$(MAKE) -f attack/CMakeFiles/Attack.dir/build.make attack/CMakeFiles/Attack.dir/build
+.PHONY : Attack/fast
+
+#=============================================================================
 # Target rules for targets named kalman_filter_generate_messages
 
 # Build rule for target.
@@ -950,6 +976,8 @@ help:
 	@echo "... offboard_control_generate_messages_lisp"
 	@echo "... offboard_control_genlisp"
 	@echo "... offboard_control_generate_messages_nodejs"
+	@echo "... attack"
+	@echo "... Attack"
 	@echo "... kalman_filter_generate_messages"
 	@echo "... kalman_filter"
 	@echo "... _kalman_filter_generate_messages_check_deps_Vector3Stamped"

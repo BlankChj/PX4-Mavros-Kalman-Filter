@@ -40,8 +40,8 @@ public:
         _nh(nh),
         _posSub(_nh, "/mavros/local_position/pose", 1),
         _velSub(_nh, "/mavros/local_position/velocity_local", 1),
-        _accSub(_nh, "/mavros/imu/data_raw", 1),
-        _mixMsgPub(_nh.advertise<offboard_control::PosVelAcc>("/leader/information", 10))
+        _accSub(_nh, "/mavros/imu/data", 1),
+        _mixMsgPub(_nh.advertise<offboard_control::PosVelAcc>("/leader/sensor", 10))
     {
         // 初始化同步器，设置队列大小
         _sync.reset(new Sync(SyncPolicy(10), _posSub, _velSub, _accSub));
